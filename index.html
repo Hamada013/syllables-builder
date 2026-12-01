@@ -9,7 +9,7 @@
  <meta name="apple-mobile-web-app-title" content="مقطع"><meta name="description" content="نلعب بالمقاطع ونستمع للكلمات — تدريب عربي للأطفال">
  <title>مقطع — نلعب بالمقاطع</title><link rel="manifest" href="manifest.webmanifest">
  <link rel="icon" type="image/png" href="assets/icons/icon-192.png"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
- <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="assets/profile.css"><link rel="stylesheet" href="assets/parent-gate.css"><script defer src="assets/parent-gate.js"></script><link rel="stylesheet" href="assets/updates.css"><link rel="stylesheet" href="assets/offline-dialog.css"><script type="module" src="app.js"></script>
+ <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="assets/profile.css"><link rel="stylesheet" href="assets/report-extras.css"><script defer src="assets/report-extras.js"></script><link rel="stylesheet" href="assets/parent-gate.css"><script defer src="assets/parent-gate.js"></script><link rel="stylesheet" href="assets/updates.css"><link rel="stylesheet" href="assets/offline-dialog.css"><script type="module" src="app.js"></script>
     <link rel="stylesheet" href="assets/flow-ui.css">
     <script defer src="assets/flow-ui.js"></script>
     <script defer src="assets/accounts.js"></script>
@@ -98,5 +98,5 @@
  <noscript><p>يرجى تفعيل JavaScript للاستماع للمقاطع.</p></noscript>
 <dialog id="offline-dialog" class="offline-dialog" data-offline-dialog aria-labelledby="offline-title"><h2 id="offline-title">تنزيل</h2><section data-offline-card data-state="idle"><svg data-offline-complete hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m7.5 12 3 3 6-6"/></svg><button type="button" data-offline-download>تنزيل</button><p data-offline-status dir="ltr" role="status" aria-live="polite">0%</p><progress max="100" value="0" aria-label="تقدم التنزيل"></progress><p data-offline-error role="alert" hidden></p></section></dialog>
 <link rel="stylesheet" href="assets/suite-footer.css">
-<script defer src="assets/suite-footer.js" data-tabs='[{"label": "الأنشطة", "icon": "grid", "go": "[data-suite-control=\"activities\"]"}, {"label": "ابدأ", "icon": "play", "go": "#start-practice", "keep": true}, {"label": "الطفل", "icon": "child", "go": "[data-suite-control=\"profile\"]", "parent": false}]'></script>
+<script defer src="assets/suite-footer.js" data-hide="[data-suite-menu]" data-tools='[data-open-plan],[data-speech-sync],[data-suite-control="report"],[data-suite-control="end"],[data-open-download]' data-tabs='[{"label": "ابدأ", "icon": "play", "go": "#start-practice", "keep": true}, {"label": "الطفل", "icon": "child", "go": "[data-suite-control=\"profile\"]", "parent": false}, {"label": "التطبيق", "icon": "book", "items": ["[data-open-download]"], "therapist": false}]'></script>
 </body></html>

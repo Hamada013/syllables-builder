@@ -254,3 +254,11 @@ main,body[data-screen=home] main{width:100%;flex:1;min-height:0;margin:0 auto;di
 .route-in{animation:route-in .35s ease-out}
 @keyframes route-in{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
 body.route-active #start-route{color:#0284c7}
+
+/* 2026-12-01 (suite model): footer only on the home screen; no old activities menu; parents never see accounts,
+   reports or the plan; no visible scroll bars. */
+body[data-screen]:not([data-screen="home"]) .suite-footer{display:none}
+[data-suite-menu]{display:none!important}
+body.speech-parent :is(#open-report,[data-suite-control="report"],[data-suite-control="profile"],[data-open-plan],[data-child-report]){display:none!important}
+*{scrollbar-width:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}

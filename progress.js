@@ -6,6 +6,8 @@ export const CHILD_LEVELS = {easy:'سهل', moderate:'متوسط', advanced:'م�
 export const TEST_LEVEL = {easy:'easy', moderate:'moderate', advanced:'hard'};
 const clone = value => value == null ? value : JSON.parse(JSON.stringify(value));
 const normalize = value => String(value || '').normalize('NFKC').trim().replace(/\s+/g, ' ').slice(0, 60);
+// 2026-12-01: who ran it (parents signed in with name + number, else the therapist), for the day-by-day report.
+const whoRuns=()=>{try{return JSON.parse(globalThis.localStorage?.getItem('speech-entry-v1'))?.mode==='parent'?'parents':'therapist';}catch{return 'therapist';}};
 export function createProgress(storage, onError = () => {}) {
  const empty = () => ({schema:1, active:null, children:[]});
  const read = () => {try {const data=JSON.parse(storage.getItem(STORAGE));return data?.schema===1&&Array.isArray(data.children)?data:empty();} catch {return empty();}};
@@ -34,7 +36,7 @@ export function createProgress(storage, onError = () => {}) {
   return write(latest=>{
    const child=latest.children.find(child=>child.id===owner);child.taffaha||={};child.taffaha.attempts||=[];
    if(child.taffaha.attempts.some(entry=>entry.id===id))return;
-   child.taffaha.attempts.push({id,sessionId,wordId:word.id,label:word.label,count:word.syllableCount,mode,level,correct:correct===true,firstTry:firstTry===true,completed:completed===true,date:new Date().toISOString()});
+   child.taffaha.attempts.push({by:whoRuns(),id,sessionId,wordId:word.id,label:word.label,count:word.syllableCount,mode,level,correct:correct===true,firstTry:firstTry===true,completed:completed===true,date:new Date().toISOString()});
   });
  }
  const latestChild = id => (ok?read():data).children.find(child=>child.id===id)||null;

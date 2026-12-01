@@ -87,6 +87,9 @@ export function initReports(words) {
   }
   body.append(make('p','الاكتساب حسب آخر إجابة مكتملة لكل كلمة واختبار: إجابة صحيحة من المحاولة الأولى. المحاولات بعد المساعدة تُحفظ في الدقة ولا تُحسب اكتسابًا.','muted'));
   if(!model.entries.length)body.append(make('p','لا توجد نتائج محفوظة بعد.','taffaha-report-empty'));
+  // 2026-12-01: goals achieved, day-by-day chart and log (assets/report-extras.js); answers grouped into sessions.
+  if(window.ReportExtras){const groups=new Map();for(const a of child.taffaha?.attempts||[]){const id=a.sessionId||a.date.slice(0,10)+a.mode;const g=groups.get(id)||{id,date:a.date,source:a.mode,kind:'assessment',by:a.by,records:[]};g.records.push({key:String(a.wordId),domain:a.mode,correct:a.firstTry?1:0,total:1});groups.set(id,g);}
+   const own=child.id===P.active()?.id;body.append(...window.ReportExtras.sections({sessions:[...groups.values()],names:MODES,goals:own?window.InterventionGoals:null,progress:own?window.InterventionGoals?.APP?.progress?.():null,unit:['كلمة','كلمات'],domains:{picture:{label:MODES.picture,color:'#0ea5e9'},count:{label:MODES.count,color:'#f97316'}}}));}
   // The intervention plan's goals belong to the active child's report.
   if(window.InterventionPlan&&child.id===P.active()?.id)body.append(window.InterventionPlan.reportSection());
   dialog.querySelectorAll('[data-period]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.period===period)));
