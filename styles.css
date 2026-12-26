@@ -262,3 +262,5 @@ body[data-screen]:not([data-screen="home"]) .suite-footer{display:none}
 body.speech-parent :is(#open-report,[data-suite-control="report"],[data-suite-control="profile"],[data-open-plan],[data-child-report]){display:none!important}
 *{scrollbar-width:none}
 *::-webkit-scrollbar{display:none;width:0;height:0}
+/* Three plan tabs side by side on a phone: this app gives every button wide padding. */
+.voc-plan-tabs button{padding:0 4px;white-space:nowrap}
