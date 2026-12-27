@@ -1,16 +1,12 @@
 {
   "name": "syllables-builder",
   "private": true,
-  "type": "module",
   "scripts": {
     "build": "node scripts/build-pwa.cjs",
+    "check": "node scripts/build-pwa.cjs --check",
     "build:icons": "node scripts/build-icons.cjs",
-    "test": "node tests/static.cjs && node tests/test-model.cjs && node tests/progress.cjs && node tests/session-homework.cjs && node tests/intervention.cjs && node tests/no-emoji.cjs",
-    "test:browser": "node tests/standalone-browser.cjs && node tests/intervention-browser.cjs && node tests/intervention-browser.cjs 820x1180",
-    "test:activities": "node tests/activities-browser.cjs",
-    "test:practice": "node tests/practice-browser.cjs",
-    "build:data": "node scripts/build-data.cjs && node scripts/build-pwa.cjs",
-    "check": "node scripts/build-pwa.cjs --check"
+    "test": "node tests/model.cjs",
+    "test:browser": "node tests/browser.cjs && node tests/clinic.cjs && node tests/offline.cjs"
   },
   "devDependencies": {
     "sharp": "0.34.5",
